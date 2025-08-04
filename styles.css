@@ -1,0 +1,1452 @@
+/* Reset y configuración base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', monospace;
+    background: #0a0e27;
+    color: #f0e6d2;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Pantallas principales */
+.screen {
+    display: none;
+    min-height: 100vh;
+    position: relative;
+    background: linear-gradient(135deg, #0a0e27 0%, #1e2328 50%, #463714 100%);
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(200, 155, 60, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(12, 129, 175, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(76, 175, 80, 0.05) 0%, transparent 50%);
+    z-index: -1;
+}
+
+.content {
+    max-width: 900px;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Pantalla de inicio */
+.main-title {
+    font-family: 'Cinzel', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: #c89b3c;
+    text-shadow: 
+        0 0 10px rgba(200, 155, 60, 0.5),
+        0 0 20px rgba(200, 155, 60, 0.3),
+        0 0 30px rgba(200, 155, 60, 0.2);
+    margin-bottom: 1rem;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: #0596aa;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px rgba(5, 150, 170, 0.5);
+}
+
+.intro-text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    color: #cdbe91;
+    max-width: 600px;
+}
+
+/* Botones */
+.game-btn {
+    background: linear-gradient(135deg, #c89b3c 0%, #f0e6d2 50%, #c89b3c 100%);
+    color: #0a0e27;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: 'Orbitron', monospace;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 
+        0 4px 15px rgba(200, 155, 60, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.game-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 20px rgba(200, 155, 60, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.game-btn.primary {
+    padding: 1.5rem 3rem;
+    font-size: 1.3rem;
+}
+
+/* Niveles */
+.level-header {
+    margin-bottom: 2rem;
+}
+
+.level-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    color: #c89b3c;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px rgba(200, 155, 60, 0.5);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(30, 35, 40, 0.8);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, #c89b3c 0%, #f0e6d2 50%, #c89b3c 100%);
+    transition: width 0.5s ease;
+    box-shadow: 0 0 10px rgba(200, 155, 60, 0.5);
+}
+
+.lore-text {
+    background: rgba(30, 35, 40, 0.7);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(200, 155, 60, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.lore-text p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #cdbe91;
+    font-style: italic;
+}
+
+.puzzle-container {
+    background: rgba(30, 35, 40, 0.8);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 2px solid rgba(200, 155, 60, 0.4);
+    box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(200, 155, 60, 0.1);
+}
+
+.puzzle-container h3 {
+    font-size: 1.5rem;
+    color: #f0e6d2;
+    margin-bottom: 1.5rem;
+}
+
+/* Nivel 1 - Campeones */
+.champion-hints {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.hint {
+    background: rgba(70, 55, 20, 0.6);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(200, 155, 60, 0.3);
+    font-size: 1rem;
+    min-width: 180px;
+}
+
+/* Nivel 2 - Runas */
+.rune-puzzle {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.rune-options, .rune-slots {
+    flex: 1;
+    min-width: 250px;
+}
+
+.rune-item, .rune-slot {
+    background: rgba(70, 55, 20, 0.6);
+    padding: 1rem;
+    margin: 0.5rem 0;
+    border-radius: 8px;
+    border: 2px solid rgba(200, 155, 60, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.rune-item:hover {
+    background: rgba(200, 155, 60, 0.2);
+    border-color: #c89b3c;
+}
+
+.rune-item.dragging {
+    opacity: 0.5;
+    transform: rotate(5deg);
+}
+
+.rune-slot {
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(30, 35, 40, 0.6);
+    border-style: dashed;
+}
+
+.rune-slot.filled {
+    background: rgba(70, 55, 20, 0.6);
+    border-style: solid;
+}
+
+/* Nivel 3 - Objetos */
+.item-components {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.component {
+    background: rgba(70, 55, 20, 0.6);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(200, 155, 60, 0.3);
+    text-align: center;
+    min-width: 200px;
+}
+
+.item-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Nivel 4 - Mapa */
+.map-objectives {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.objective {
+    background: rgba(70, 55, 20, 0.6);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 2px solid rgba(200, 155, 60, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.objective:hover {
+    background: rgba(200, 155, 60, 0.2);
+    border-color: #c89b3c;
+}
+
+.objective-order {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.order-slot {
+    background: rgba(30, 35, 40, 0.6);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 2px dashed rgba(200, 155, 60, 0.3);
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.order-slot.filled {
+    background: rgba(70, 55, 20, 0.6);
+    border-style: solid;
+}
+
+/* Nivel 5 - Cifrado */
+.cipher-puzzle {
+    margin-bottom: 2rem;
+}
+
+.cipher-text {
+    background: rgba(30, 35, 40, 0.8);
+    padding: 1.5rem;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(200, 155, 60, 0.3);
+}
+
+.cipher-hint {
+    color: #0596aa;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+/* Inputs */
+.answer-input {
+    background: rgba(30, 35, 40, 0.8);
+    border: 2px solid rgba(200, 155, 60, 0.3);
+    border-radius: 8px;
+    padding: 1rem;
+    font-size: 1.1rem;
+    color: #f0e6d2;
+    width: 100%;
+    max-width: 400px;
+    margin: 1rem 0;
+    font-family: 'Orbitron', monospace;
+}
+
+.answer-input:focus {
+    outline: none;
+    border-color: #c89b3c;
+    box-shadow: 0 0 10px rgba(200, 155, 60, 0.3);
+}
+
+/* Feedback */
+.feedback {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feedback.success {
+    background: rgba(76, 175, 80, 0.2);
+    border: 1px solid #4caf50;
+    color: #4caf50;
+}
+
+.feedback.error {
+    background: rgba(244, 67, 54, 0.2);
+    border: 1px solid #f44336;
+    color: #f44336;
+}
+
+/* Pantalla de victoria */
+.victory-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(200, 155, 60, 0.3) 0%, transparent 70%),
+        linear-gradient(135deg, #0a0e27 0%, #1e2328 50%, #463714 100%);
+    z-index: -1;
+}
+
+.victory-content {
+    animation: victoryEntrance 1s ease-out;
+}
+
+.rank-emblem {
+    font-size: 6rem;
+    margin-bottom: 1rem;
+    animation: bounce 2s infinite;
+}
+
+.victory-title {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    color: #c89b3c;
+    margin-bottom: 1rem;
+    text-shadow: 
+        0 0 20px rgba(200, 155, 60, 0.8),
+        0 0 40px rgba(200, 155, 60, 0.4);
+}
+
+.rank-title {
+    font-size: 2rem;
+    color: #0596aa;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 15px rgba(5, 150, 170, 0.6);
+}
+
+.victory-text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    color: #cdbe91;
+    max-width: 700px;
+}
+
+.reward-container {
+    background: rgba(30, 35, 40, 0.8);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 2px solid rgba(200, 155, 60, 0.4);
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.reward-container h3 {
+    color: #c89b3c;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 10px rgba(200, 155, 60, 0.5);
+}
+
+.chair-reward {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.chair-image {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid rgba(200, 155, 60, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.reward-text {
+    flex: 1;
+    min-width: 300px;
+    text-align: left;
+}
+
+.reward-text h4 {
+    color: #c89b3c;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.reward-text p {
+    color: #cdbe91;
+    line-height: 1.5;
+}
+
+/* Control de música */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(30, 35, 40, 0.9);
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: 2px solid rgba(200, 155, 60, 0.4);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.music-control:hover {
+    background: rgba(30, 35, 40, 0.95);
+    border-color: #c89b3c;
+    box-shadow: 0 4px 15px rgba(200, 155, 60, 0.3);
+}
+
+.music-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #c89b3c;
+    transition: all 0.3s ease;
+    padding: 5px;
+    border-radius: 50%;
+}
+
+.music-btn:hover {
+    background: rgba(200, 155, 60, 0.2);
+    transform: scale(1.1);
+}
+
+.music-btn.muted {
+    color: #666;
+}
+
+.music-text {
+    font-family: 'Orbitron', monospace;
+    color: #f0e6d2;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Logo de League of Legends */
+.lol-logo {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    animation: logoGlow 3s ease-in-out infinite alternate;
+    cursor: pointer;
+}
+
+.lol-logo:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 20px rgba(200, 155, 60, 0.8));
+}
+
+.lol-logo-image {
+    width: 100px !important;
+    height: 100px !important;
+    filter: drop-shadow(0 0 15px rgba(200, 155, 60, 0.4)) !important;
+}
+
+.lol-logo:hover .lol-logo-image {
+    filter: drop-shadow(0 0 30px rgba(200, 155, 60, 0.9)) !important;
+}
+
+@keyframes logoGlow {
+    from { filter: drop-shadow(0 0 10px rgba(200, 155, 60, 0.3)); }
+    to { filter: drop-shadow(0 0 15px rgba(200, 155, 60, 0.6)); }
+}
+
+/* Animaciones */
+@keyframes glow {
+    from { text-shadow: 0 0 10px rgba(200, 155, 60, 0.5), 0 0 20px rgba(200, 155, 60, 0.3), 0 0 30px rgba(200, 155, 60, 0.2); }
+    to { text-shadow: 0 0 20px rgba(200, 155, 60, 0.8), 0 0 30px rgba(200, 155, 60, 0.5), 0 0 40px rgba(200, 155, 60, 0.3); }
+}
+
+@keyframes victoryEntrance {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* Sección del personaje */
+.character-section {
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.character-description {
+    background: rgba(30, 35, 40, 0.8);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid rgba(200, 155, 60, 0.3);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    color: #cdbe91;
+    font-size: 1.1rem;
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(200, 155, 60, 0.1);
+}
+
+.character-description strong {
+    color: #c89b3c;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(200, 155, 60, 0.3);
+}
+
+/* Imagen de Senna en pantalla de inicio */
+.hero-image {
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.senna-image {
+    max-width: 450px;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    border: 4px solid rgba(200, 155, 60, 0.6);
+    box-shadow: 
+        0 12px 35px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(200, 155, 60, 0.4);
+    transition: all 0.3s ease;
+    animation: heroGlow 3s ease-in-out infinite alternate;
+}
+
+.senna-image:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 15px 45px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(200, 155, 60, 0.6);
+}
+
+/* Imagen grande de Senna para pantalla de inicio */
+.senna-image-large {
+    max-width: 600px;
+    width: 100%;
+    height: auto;
+    border-radius: 25px;
+    border: 5px solid rgba(200, 155, 60, 0.7);
+    box-shadow: 
+        0 15px 45px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(200, 155, 60, 0.5);
+    transition: all 0.3s ease;
+    animation: heroGlow 3s ease-in-out infinite alternate;
+    margin: 2rem auto;
+    display: block;
+}
+
+.senna-image-large:hover {
+    transform: scale(1.08);
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.7),
+        0 0 70px rgba(200, 155, 60, 0.7);
+}
+
+/* Pantalla de victoria */
+.victory-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(200, 155, 60, 0.3) 0%, transparent 70%),
+        linear-gradient(135deg, #0a0e27 0%, #1e2328 50%, #463714 100%);
+    z-index: -1;
+}
+
+.victory-content {
+    animation: victoryEntrance 1s ease-out;
+}
+
+.rank-emblem {
+    font-size: 6rem;
+    margin-bottom: 1rem;
+    animation: bounce 2s infinite;
+}
+
+.victory-title {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    color: #c89b3c;
+    margin-bottom: 1rem;
+    text-shadow: 
+        0 0 20px rgba(200, 155, 60, 0.8),
+        0 0 40px rgba(200, 155, 60, 0.4);
+}
+
+.rank-title {
+    font-size: 2rem;
+    color: #0596aa;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 15px rgba(5, 150, 170, 0.6);
+}
+
+.victory-text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    color: #cdbe91;
+    max-width: 700px;
+}
+
+.reward-container {
+    background: rgba(30, 35, 40, 0.8);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 2px solid rgba(200, 155, 60, 0.4);
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.reward-container h3 {
+    color: #c89b3c;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 10px rgba(200, 155, 60, 0.5);
+}
+
+.chair-reward {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.chair-image {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid rgba(200, 155, 60, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.reward-text {
+    flex: 1;
+    min-width: 300px;
+    text-align: left;
+}
+
+.reward-text h4 {
+    color: #c89b3c;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.reward-text p {
+    color: #cdbe91;
+    line-height: 1.5;
+}
+
+/* Control de música */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(30, 35, 40, 0.9);
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: 2px solid rgba(200, 155, 60, 0.4);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.music-control:hover {
+    background: rgba(30, 35, 40, 0.95);
+    border-color: #c89b3c;
+    box-shadow: 0 4px 15px rgba(200, 155, 60, 0.3);
+}
+
+.music-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #c89b3c;
+    transition: all 0.3s ease;
+    padding: 5px;
+    border-radius: 50%;
+}
+
+.music-btn:hover {
+    background: rgba(200, 155, 60, 0.2);
+    transform: scale(1.1);
+}
+
+.music-btn.muted {
+    color: #666;
+}
+
+.music-text {
+    font-family: 'Orbitron', monospace;
+    color: #f0e6d2;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Logo de League of Legends */
+.lol-logo {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    animation: logoGlow 3s ease-in-out infinite alternate;
+    cursor: pointer;
+}
+
+.lol-logo:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 20px rgba(200, 155, 60, 0.8));
+}
+
+.lol-logo-image {
+    width: 100px !important;
+    height: 100px !important;
+    filter: drop-shadow(0 0 15px rgba(200, 155, 60, 0.4)) !important;
+}
+
+.lol-logo:hover .lol-logo-image {
+    filter: drop-shadow(0 0 30px rgba(200, 155, 60, 0.9)) !important;
+}
+
+@keyframes logoGlow {
+    from { filter: drop-shadow(0 0 10px rgba(200, 155, 60, 0.3)); }
+    to { filter: drop-shadow(0 0 15px rgba(200, 155, 60, 0.6)); }
+}
+
+/* Animaciones */
+@keyframes glow {
+    from { text-shadow: 0 0 10px rgba(200, 155, 60, 0.5), 0 0 20px rgba(200, 155, 60, 0.3), 0 0 30px rgba(200, 155, 60, 0.2); }
+    to { text-shadow: 0 0 20px rgba(200, 155, 60, 0.8), 0 0 30px rgba(200, 155, 60, 0.5), 0 0 40px rgba(200, 155, 60, 0.3); }
+}
+
+@keyframes victoryEntrance {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* Sección del personaje */
+.character-section {
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.character-description {
+    background: rgba(30, 35, 40, 0.8);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid rgba(200, 155, 60, 0.3);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    color: #cdbe91;
+    font-size: 1.1rem;
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(200, 155, 60, 0.1);
+}
+
+.character-description strong {
+    color: #c89b3c;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(200, 155, 60, 0.3);
+}
+
+/* Imagen de Senna en pantalla de inicio */
+.hero-image {
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.senna-image {
+    max-width: 450px;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    border: 4px solid rgba(200, 155, 60, 0.6);
+    box-shadow: 
+        0 12px 35px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(200, 155, 60, 0.4);
+    transition: all 0.3s ease;
+    animation: heroGlow 3s ease-in-out infinite alternate;
+}
+
+.senna-image:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 15px 45px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(200, 155, 60, 0.6);
+}
+
+/* Imagen grande de Senna para pantalla de inicio */
+.senna-image-large {
+    max-width: 600px;
+    width: 100%;
+    height: auto;
+    border-radius: 25px;
+    border: 5px solid rgba(200, 155, 60, 0.7);
+    box-shadow: 
+        0 15px 45px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(200, 155, 60, 0.5);
+    transition: all 0.3s ease;
+    animation: heroGlow 3s ease-in-out infinite alternate;
+    margin: 2rem auto;
+    display: block;
+}
+
+.senna-image-large:hover {
+    transform: scale(1.08);
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.7),
+        0 0 70px rgba(200, 155, 60, 0.7);
+}
+
+/* Pantalla de victoria */
+.victory-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(200, 155, 60, 0.3) 0%, transparent 70%),
+        linear-gradient(135deg, #0a0e27 0%, #1e2328 50%, #463714 100%);
+    z-index: -1;
+}
+
+.victory-content {
+    animation: victoryEntrance 1s ease-out;
+}
+
+.rank-emblem {
+    font-size: 6rem;
+    margin-bottom: 1rem;
+    animation: bounce 2s infinite;
+}
+
+.victory-title {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    color: #c89b3c;
+    margin-bottom: 1rem;
+    text-shadow: 
+        0 0 20px rgba(200, 155, 60, 0.8),
+        0 0 40px rgba(200, 155, 60, 0.4);
+}
+
+.rank-title {
+    font-size: 2rem;
+    color: #0596aa;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 15px rgba(5, 150, 170, 0.6);
+}
+
+.victory-text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    color: #cdbe91;
+    max-width: 700px;
+}
+
+.reward-container {
+    background: rgba(30, 35, 40, 0.8);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 2px solid rgba(200, 155, 60, 0.4);
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.reward-container h3 {
+    color: #c89b3c;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 10px rgba(200, 155, 60, 0.5);
+}
+
+.chair-reward {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.chair-image {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid rgba(200, 155, 60, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.reward-text {
+    flex: 1;
+    min-width: 300px;
+    text-align: left;
+}
+
+.reward-text h4 {
+    color: #c89b3c;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.reward-text p {
+    color: #cdbe91;
+    line-height: 1.5;
+}
+
+/* Control de música */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(30, 35, 40, 0.9);
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: 2px solid rgba(200, 155, 60, 0.4);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.music-control:hover {
+    background: rgba(30, 35, 40, 0.95);
+    border-color: #c89b3c;
+    box-shadow: 0 4px 15px rgba(200, 155, 60, 0.3);
+}
+
+.music-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #c89b3c;
+    transition: all 0.3s ease;
+    padding: 5px;
+    border-radius: 50%;
+}
+
+.music-btn:hover {
+    background: rgba(200, 155, 60, 0.2);
+    transform: scale(1.1);
+}
+
+.music-btn.muted {
+    color: #666;
+}
+
+.music-text {
+    font-family: 'Orbitron', monospace;
+    color: #f0e6d2;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Logo de League of Legends */
+.lol-logo {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    animation: logoGlow 3s ease-in-out infinite alternate;
+    cursor: pointer;
+}
+
+.lol-logo:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 20px rgba(200, 155, 60, 0.8));
+}
+
+.lol-logo-image {
+    width: 100px !important;
+    height: 100px !important;
+    filter: drop-shadow(0 0 15px rgba(200, 155, 60, 0.4)) !important;
+}
+
+.lol-logo:hover .lol-logo-image {
+    filter: drop-shadow(0 0 30px rgba(200, 155, 60, 0.9)) !important;
+}
+
+@keyframes logoGlow {
+    from { filter: drop-shadow(0 0 10px rgba(200, 155, 60, 0.3)); }
+    to { filter: drop-shadow(0 0 15px rgba(200, 155, 60, 0.6)); }
+}
+
+/* Animaciones */
+@keyframes glow {
+    from { text-shadow: 0 0 10px rgba(200, 155, 60, 0.5), 0 0 20px rgba(200, 155, 60, 0.3), 0 0 30px rgba(200, 155, 60, 0.2); }
+    to { text-shadow: 0 0 20px rgba(200, 155, 60, 0.8), 0 0 30px rgba(200, 155, 60, 0.5), 0 0 40px rgba(200, 155, 60, 0.3); }
+}
+
+@keyframes victoryEntrance {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* Sección del personaje */
+.character-section {
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.character-description {
+    background: rgba(30, 35, 40, 0.8);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid rgba(200, 155, 60, 0.3);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    color: #cdbe91;
+    font-size: 1.1rem;
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(200, 155, 60, 0.1);
+}
+
+.character-description strong {
+    color: #c89b3c;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(200, 155, 60, 0.3);
+}
+
+/* Imagen de Senna en pantalla de inicio */
+.hero-image {
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.senna-image {
+    max-width: 450px;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    border: 4px solid rgba(200, 155, 60, 0.6);
+    box-shadow: 
+        0 12px 35px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(200, 155, 60, 0.4);
+    transition: all 0.3s ease;
+    animation: heroGlow 3s ease-in-out infinite alternate;
+}
+
+.senna-image:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 15px 45px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(200, 155, 60, 0.6);
+}
+
+/* Imagen grande de Senna para pantalla de inicio */
+.senna-image-large {
+    max-width: 600px;
+    width: 100%;
+    height: auto;
+    border-radius: 25px;
+    border: 5px solid rgba(200, 155, 60, 0.7);
+    box-shadow: 
+        0 15px 45px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(200, 155, 60, 0.5);
+    transition: all 0.3s ease;
+    animation: heroGlow 3s ease-in-out infinite alternate;
+    margin: 2rem auto;
+    display: block;
+}
+
+.senna-image-large:hover {
+    transform: scale(1.08);
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.7),
+        0 0 70px rgba(200, 155, 60, 0.7);
+}
+
+/* Pantalla de victoria */
+.victory-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(200, 155, 60, 0.3) 0%, transparent 70%),
+        linear-gradient(135deg, #0a0e27 0%, #1e2328 50%, #463714 100%);
+    z-index: -1;
+}
+
+.victory-content {
+    animation: victoryEntrance 1s ease-out;
+}
+
+.rank-emblem {
+    font-size: 6rem;
+    margin-bottom: 1rem;
+    animation: bounce 2s infinite;
+}
+
+.victory-title {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    color: #c89b3c;
+    margin-bottom: 1rem;
+    text-shadow: 
+        0 0 20px rgba(200, 155, 60, 0.8),
+        0 0 40px rgba(200, 155, 60, 0.4);
+}
+
+.rank-title {
+    font-size: 2rem;
+    color: #0596aa;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 15px rgba(5, 150, 170, 0.6);
+}
+
+.victory-text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    color: #cdbe91;
+    max-width: 700px;
+}
+
+.reward-container {
+    background: rgba(30, 35, 40, 0.8);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 2px solid rgba(200, 155, 60, 0.4);
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.reward-container h3 {
+    color: #c89b3c;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 10px rgba(200, 155, 60, 0.5);
+}
+
+.chair-reward {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.chair-image {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid rgba(200, 155, 60, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.reward-text {
+    flex: 1;
+    min-width: 300px;
+    text-align: left;
+}
+
+.reward-text h4 {
+    color: #c89b3c;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.reward-text p {
+    color: #cdbe91;
+    line-height: 1.5;
+}
+
+/* Control de música */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(30, 35, 40, 0.9);
+    padding: 10px 15px;
+    border-radius: 25px;
+    border: 2px solid rgba(200, 155, 60, 0.4);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.music-control:hover {
+    background: rgba(30, 35, 40, 0.95);
+    border-color: #c89b3c;
+    box-shadow: 0 4px 15px rgba(200, 155, 60, 0.3);
+}
+
+.music-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #c89b3c;
+    transition: all 0.3s ease;
+    padding: 5px;
+    border-radius: 50%;
+}
+
+.music-btn:hover {
+    background: rgba(200, 155, 60, 0.2);
+    transform: scale(1.1);
+}
+
+.music-btn.muted {
+    color: #666;
+}
+
+.music-text {
+    font-family: 'Orbitron', monospace;
+    color: #f0e6d2;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Logo de League of Legends */
+.lol-logo {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    animation: logoGlow 3s ease-in-out infinite alternate;
+    cursor: pointer;
+}
+
+.lol-logo:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 20px rgba(200, 155, 60, 0.8));
+}
+
+.lol-logo-image {
+    width: 100px !important;
+    height: 100px !important;
+    filter: drop-shadow(0 0 15px rgba(200, 155, 60, 0.4)) !important;
+}
+
+.lol-logo:hover .lol-logo-image {
+    filter: drop-shadow(0 0 30px rgba(200, 155, 60, 0.9)) !important;
+}
+
+@keyframes logoGlow {
+    from { filter: drop-shadow(0 0 10px rgba(200, 155, 60, 0.3)); }
+    to { filter: drop-shadow(0 0 15px rgba(200, 155, 60, 0.6)); }
+}
+
+/* Animaciones */
+@keyframes glow {
+    from { text-shadow: 0 0 10px rgba(200, 155, 60, 0.5), 0 0 20px rgba(200, 155, 60, 0.3), 0 0 30px rgba(200, 155, 60, 0.2); }
+    to { text-shadow: 0 0 20px rgba(200, 155, 60, 0.8), 0 0 30px rgba(200, 155, 60, 0.5), 0 0 40px rgba(200, 155, 60, 0.3); }
+}
+
+@keyframes victoryEntrance {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* Botón de reset flotante - posicionado abajo a la derecha */
+.reset-btn-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: none; /* Se muestra solo cuando no está en la pantalla de inicio */
+}
+
+.reset-btn-container.show {
+    display: block;
+}
+
+.reset-btn {
+    background: linear-gradient(135deg, #c89b3c, #f0e6d2);
+    border: 2px solid rgba(200, 155, 60, 0.8);
+    border-radius: 12px;
+    padding: 12px 20px;
+    color: #0a0e27;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 6px 20px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(200, 155, 60, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+}
+
+.reset-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(200, 155, 60, 0.6);
+    background: linear-gradient(135deg, #f0e6d2, #c89b3c);
+}
+
+.reset-icon {
+    font-size: 16px;
+}
+
+.reset-text {
+    font-size: 12px;
+    font-weight: 700;
+}

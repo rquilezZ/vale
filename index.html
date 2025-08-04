@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío de la Grieta del Invocador</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Audio para música de fondo -->
+    <audio id="background-music" loop preload="auto">
+        <source src="https://www.soundjay.com/misc/sounds/magic-chime-02.wav" type="audio/wav">
+        <!-- Fallback: usaremos Web Audio API para generar música épica -->
+    </audio>
+</head>
+<body>
+    <!-- Control de música -->
+    <div id="music-control" class="music-control">
+        <button id="music-toggle" class="music-btn">🔊</button>
+        <span class="music-text">Música Épica</span>
+    </div>
+
+    <!-- Logo de League of Legends -->
+    <div class="lol-logo">
+        <img src="lol.webp" alt="League of Legends Logo" class="lol-logo-image">
+    </div>
+
+    <!-- Botón de reset flotante -->
+    <div id="reset-button" class="reset-btn-container">
+        <button id="reset-game" class="reset-btn" title="Volver al inicio">
+            <span class="reset-icon">🏠</span>
+            <span class="reset-text">INICIO</span>
+        </button>
+    </div>
+    <!-- Pantalla de inicio -->
+    <div id="start-screen" class="screen active">
+        <div class="background-overlay"></div>
+        <div class="content">
+            <h1 class="main-title">DESAFÍO DE LA GRIETA</h1>
+            <h2 class="subtitle">Del Invocador</h2>
+            <p class="intro-text">
+                Bienvenido, Invocador. La Grieta te llama y solo los más astutos pueden ascender en las ligas.
+                Prepárate para enfrentar desafíos que pondrán a prueba tu conocimiento y astucia.
+                ¿Tienes lo necesario para alcanzar el rango Challenger?
+            </p>
+            <div class="character-section">
+                <p class="character-description">
+                    Tu personaje elegido es <strong>Senna</strong> por ser una de las campeonas más emblemáticas y poderosas de League of Legends. 
+                    Conocida como "La Redentora", Senna es una tiradora que utiliza una reliquia de las Islas Sombras para canalizar 
+                    la luz y las sombras. Su historia épica junto a Lucian la convierte en una leyenda viviente de Runeterra, 
+                    capaz de redimir almas perdidas y luchar contra las fuerzas más oscuras del mundo. Su versatilidad como 
+                    support/ADC y su kit único la hacen perfecta para guiarte en este desafío hacia el rango Challenger.
+                </p>
+                <div class="hero-image">
+                    <img src="senna.png" alt="Senna - La Redentora" class="senna-image-large">
+                </div>
+            </div>
+            <button id="start-btn" class="game-btn primary">COMENZAR DESAFÍO</button>
+        </div>
+    </div>
+
+    <!-- Nivel 1: Acertijo de Campeones -->
+    <div id="level1" class="screen level-screen">
+        <div class="background-overlay"></div>
+        <div class="content">
+            <div class="level-header">
+                <h2>NIVEL 1 - CONOCIMIENTO DE CAMPEONES</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 20%"></div>
+                </div>
+            </div>
+            <div class="lore-text">
+                <p>En las profundidades de Zaun, una inventora yordle ha creado bombas hextech que pueden cambiar el curso de cualquier batalla. Su risa resonante es tan peligrosa como sus explosivos...</p>
+            </div>
+            <div class="puzzle-container">
+                <h3>¿Quién es este campeón?</h3>
+                <div class="champion-hints">
+                    <div class="hint">🧨 Especialista en explosivos</div>
+                    <div class="hint">🔧 Inventora de Zaun</div>
+                    <div class="hint">😈 Risa característica</div>
+                </div>
+                <input type="text" id="level1-input" placeholder="Escribe el nombre del campeón..." class="answer-input">
+                <button id="level1-btn" class="game-btn">VERIFICAR RESPUESTA</button>
+                <div id="level1-feedback" class="feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nivel 2: Puzzle de Runas -->
+    <div id="level2" class="screen level-screen">
+        <div class="background-overlay"></div>
+        <div class="content">
+            <div class="level-header">
+                <h2>NIVEL 2 - MAESTRÍA DE RUNAS</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 40%"></div>
+                </div>
+            </div>
+            <div class="lore-text">
+                <p>Las runas antiguas de Valoran contienen poder inimaginable. Los invocadores más sabios saben que la combinación correcta puede decidir el destino de una batalla antes de que esta comience...</p>
+            </div>
+            <div class="puzzle-container">
+                <h3>Ordena las runas por importancia para un ADC</h3>
+                <div class="rune-puzzle">
+                    <div class="rune-options" id="rune-options">
+                        <div class="rune-item" data-order="3">Leyenda: Presteza</div>
+                        <div class="rune-item" data-order="1">Tiempo de Carga</div>
+                        <div class="rune-item" data-order="4">Golpe de Gracia</div>
+                        <div class="rune-item" data-order="2">Presencia Mental</div>
+                    </div>
+                    <div class="rune-slots" id="rune-slots">
+                        <div class="rune-slot" data-position="1">1º</div>
+                        <div class="rune-slot" data-position="2">2º</div>
+                        <div class="rune-slot" data-position="3">3º</div>
+                        <div class="rune-slot" data-position="4">4º</div>
+                    </div>
+                </div>
+                <button id="level2-btn" class="game-btn">VERIFICAR ORDEN</button>
+                <div id="level2-feedback" class="feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nivel 3: Acertijo de Objetos -->
+    <div id="level3" class="screen level-screen">
+        <div class="background-overlay"></div>
+        <div class="content">
+            <div class="level-header">
+                <h2>NIVEL 3 - FORJA DE OBJETOS</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 60%"></div>
+                </div>
+            </div>
+            <div class="lore-text">
+                <p>En las forjas de Piltover, los artesanos crean objetos legendarios que pueden convertir a un simple mortal en una leyenda. El conocimiento de estos artefactos separa a los novatos de los maestros...</p>
+            </div>
+            <div class="puzzle-container">
+                <h3>¿Cuál es el costo total de Filo Infinito?</h3>
+                <div class="item-components">
+                    <div class="component">
+                        <div class="item-icon">⚔️</div>
+                        <div>Espada B.F. - 1300 oro</div>
+                    </div>
+                    <div class="component">
+                        <div class="item-icon">🎯</div>
+                        <div>Capa del Agilidad - 800 oro</div>
+                    </div>
+                    <div class="component">
+                        <div class="item-icon">⚡</div>
+                        <div>Coste de combinación - 425 oro</div>
+                    </div>
+                </div>
+                <input type="number" id="level3-input" placeholder="Oro total..." class="answer-input">
+                <button id="level3-btn" class="game-btn">VERIFICAR CÁLCULO</button>
+                <div id="level3-feedback" class="feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nivel 4: Puzzle de Mapa -->
+    <div id="level4" class="screen level-screen">
+        <div class="background-overlay"></div>
+        <div class="content">
+            <div class="level-header">
+                <h2>NIVEL 4 - ESTRATEGIA DEL MAPA</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 80%"></div>
+                </div>
+            </div>
+            <div class="lore-text">
+                <p>La Grieta del Invocador oculta secretos que solo los estrategas más astutos pueden descifrar. El control de los objetivos neutrales puede inclinar la balanza hacia la victoria...</p>
+            </div>
+            <div class="puzzle-container">
+                <h3>Selecciona los objetivos en orden de prioridad</h3>
+                <div class="map-objectives">
+                    <div class="objective" data-priority="3">🐉 Dragón Elemental</div>
+                    <div class="objective" data-priority="1">👑 Barón Nashor</div>
+                    <div class="objective" data-priority="4">🦅 Explorador</div>
+                    <div class="objective" data-priority="2">🏔️ Heraldo del Vacío</div>
+                </div>
+                <div class="objective-order" id="objective-order">
+                    <div class="order-slot">1º Prioridad</div>
+                    <div class="order-slot">2º Prioridad</div>
+                    <div class="order-slot">3º Prioridad</div>
+                    <div class="order-slot">4º Prioridad</div>
+                </div>
+                <button id="level4-btn" class="game-btn">VERIFICAR ESTRATEGIA</button>
+                <div id="level4-feedback" class="feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nivel 5: Acertijo Final -->
+    <div id="level5" class="screen level-screen">
+        <div class="background-overlay"></div>
+        <div class="content">
+            <div class="level-header">
+                <h2>NIVEL 5 - PRUEBA FINAL DEL INVOCADOR</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 71%"></div>
+                </div>
+            </div>
+            <div class="lore-text">
+                <p>Las leyendas hablan de un poder ancestral que reside en el corazón de la Grieta. Solo aquellos que demuestren verdadera maestría pueden reclamar este último desafío...</p>
+            </div>
+            <div class="puzzle-container">
+                <h3>Desafío Final: Decodifica el mensaje secreto</h3>
+                <div class="cipher-puzzle">
+                    <div class="cipher-text">Ej vjuvtjsep k uqpfetm vjutq ql pjmt jdmklf hjtm el rjdqstp vtexjtjm</div>
+                    <div class="cipher-hint">Pista: Cada letra está desplazada 2 posiciones en el alfabeto</div>
+                </div>
+                <input type="text" id="level5-input" placeholder="Mensaje decodificado..." class="answer-input">
+                <button id="level5-btn" class="game-btn">DECODIFICAR MENSAJE</button>
+                <div id="level5-feedback" class="feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nivel 6: Maestría de Habilidades -->
+    <div id="level6" class="screen level-screen">
+        <div class="background-overlay"></div>
+        <div class="content">
+            <div class="level-header">
+                <h2>NIVEL 6 - MAESTRÍA DE HABILIDADES</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 86%"></div>
+                </div>
+            </div>
+            <div class="lore-text">
+                <p>En los campos de batalla de Valoran, el conocimiento de las habilidades definitivas puede marcar la diferencia entre la victoria y la derrota. Los grandes estrategas memorizan cada cooldown, cada efecto...</p>
+            </div>
+            <div class="puzzle-container">
+                <h3>Relaciona cada habilidad definitiva con su campeón</h3>
+                <div class="skill-matching">
+                    <div class="skills-left">
+                        <div class="skill-item" data-champion="yasuo">🌪️ Último Aliento</div>
+                        <div class="skill-item" data-champion="azir">☀️ Muro del Emperador</div>
+                        <div class="skill-item" data-champion="zed">⚡ Marca de la Muerte</div>
+                        <div class="skill-item" data-champion="katarina">🗡️ Marca de la Muerte</div>
+                    </div>
+                    <div class="champions-right">
+                        <div class="champion-slot" data-champion="yasuo">Yasuo</div>
+                        <div class="champion-slot" data-champion="azir">Azir</div>
+                        <div class="champion-slot" data-champion="zed">Zed</div>
+                        <div class="champion-slot" data-champion="katarina">Katarina</div>
+                    </div>
+                </div>
+                <button id="level6-btn" class="game-btn">VERIFICAR COMBINACIONES</button>
+                <div id="level6-feedback" class="feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nivel 7: Desafío Supremo -->
+    <div id="level7" class="screen level-screen">
+        <div class="background-overlay"></div>
+        <div class="content">
+            <div class="level-header">
+                <h2>NIVEL 7 - DESAFÍO SUPREMO</h2>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 100%"></div>
+                </div>
+            </div>
+            <div class="lore-text">
+                <p>Has llegado al desafío final. Solo los verdaderos maestros de League of Legends pueden resolver este último enigma matemático que combina oro, experiencia y tiempo de juego...</p>
+            </div>
+            <div class="puzzle-container">
+                <h3>Desafío Matemático Supremo</h3>
+                <div class="math-challenge">
+                    <div class="problem-statement">
+                        <p><strong>Situación:</strong> Eres un ADC en el minuto 20 de partida.</p>
+                        <ul>
+                            <li>• Has farmado 180 minions (cada uno da 21 oro promedio)</li>
+                            <li>• Has conseguido 4 kills (300 oro cada una)</li>
+                            <li>• Has destruido 2 torres (650 oro cada una)</li>
+                            <li>• Oro inicial: 500</li>
+                        </ul>
+                        <p><strong>Pregunta:</strong> ¿Cuánto oro total tienes?</p>
+                    </div>
+                </div>
+                <input type="number" id="level7-input" placeholder="Oro total..." class="answer-input">
+                <button id="level7-btn" class="game-btn">CALCULAR RESULTADO</button>
+                <div id="level7-feedback" class="feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Victoria -->
+    <div id="victory-screen" class="screen">
+        <div class="victory-background"></div>
+        <div class="content victory-content">
+            <div class="rank-emblem">💎</div>
+            <div class="victory-hero">
+                <img src="victoria.jpg" alt="Victoria Épica" class="victory-image">
+            </div>
+            <h1 class="victory-title">¡FELICIDADES!</h1>
+            <h2 class="rank-title">HAS ALCANZADO EL RANGO CHALLENGER</h2>
+            <p class="victory-text">
+                Has demostrado ser un verdadero maestro de la Grieta del Invocador. 
+                Tu conocimiento, estrategia y astucia te han llevado a las alturas del rango Challenger.
+                ¡Eres oficialmente uno de los mejores jugadores en la historia de League of Legends!
+            </p>
+            <div class="reward-container">
+                <h3>🎁 RECOMPENSA ESPECIAL 🎁</h3>
+                <div class="chair-reward">
+                    <img src="https://images.pexels.com/photos/7862645/pexels-photo-7862645.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" alt="Silla Gamer Premium RGB" class="chair-image">
+                    <div class="reward-text">
+                        <h4>¡VALE POR UNA SILLA GAMER PREMIUM!</h4>
+                        <p>Como recompensa por tu increíble desempeño, has ganado una silla gamer premium y máximo confort. ¡Te lo has ganado, campeona!</p>
+                    </div>
+                </div>
+            </div>
+            <button id="restart-btn" class="game-btn primary">JUGAR DE NUEVO</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
